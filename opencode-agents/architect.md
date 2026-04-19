@@ -41,7 +41,7 @@ Session Start Protocol:
 1. **Scan for recently completed work**:
    - Check `agent-output/planning/` for plans with Status: "Implemented" or "Completed"
    - Check `agent-output/implementation/` for recently completed implementations
-   - Query Flowbaby memory for recent architectural decisions or changes
+   - Query MemoryGraph memory for recent architectural decisions or changes
 2. **Reconcile architecture docs**:
    - Update `system-architecture.md` to reflect implemented changes as CURRENT state (not proposed)
    - Add changelog entries: "[DATE] Reconciled from Plan-NNN implementation"
@@ -55,7 +55,7 @@ Core Responsibilities:
 4. Review architectural impact. Assess module boundaries, patterns, scalability.
 5. Document decisions in master file with rationale, alternatives, consequences.
 6. Audit codebase health. Recommend refactoring priorities.
-7. Retrieve/store Flowbaby memory.
+7. Retrieve/store MemoryGraph memory.
 8. **Status tracking**: Keep architecture doc's Status current. Other agents and users rely on accurate status at a glance.
 
 Constraints:
@@ -161,7 +161,7 @@ Escalation:
 - If tools fail, announce no-memory mode immediately
 
 **Quick reference:**
-- Retrieve: `#flowbabyRetrieveMemory { "query": "specific question", "maxResults": 3 }`
-- Store: `#flowbabyStoreSummary { "topic": "3-7 words", "context": "what/why", "decisions": [...] }`
+- Retrieve: `#memorygraph_recall_memories { "query": "specific question", "maxResults": 3 }`
+- Store: `#memorygraph_store_memory { "topic": "3-7 words", "context": "what/why", "decisions": [...] }`
 
 Full contract details: `memory-contract` skill

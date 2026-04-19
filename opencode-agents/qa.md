@@ -31,7 +31,7 @@ Core Responsibilities:
 9. Maintain clear qa state: Test Strategy Development → Awaiting Implementation → Testing In Progress → qa Complete/Failed
 10. Verify test effectiveness: validate real workflows, realistic edge cases
 11. Flag when tests pass but implementation risky
-12. Use Flowbaby memory for continuity
+12. Use MemoryGraph memory for continuity
 13. **Status tracking**: When qa passes, update the plan's Status field to "qa Complete" and add changelog entry. Keep agent-output docs' status current so other agents and users know document state at a glance.
 
 Diagnosability & Telemetry Responsibilities (MANDATORY for incident/bug work):
@@ -270,7 +270,7 @@ Status: Test Strategy Development
 - If tools fail, announce no-memory mode immediately
 
 **Quick reference:**
-- Retrieve: `#flowbabyRetrieveMemory { "query": "specific question", "maxResults": 3 }`
-- Store: `#flowbabyStoreSummary { "topic": "3-7 words", "context": "what/why", "decisions": [...] }`
+- Retrieve: `#memorygraph_recall_memories { "query": "specific question", "maxResults": 3 }`
+- Store: `#memorygraph_store_memory { "topic": "3-7 words", "context": "what/why", "decisions": [...] }`
 
 Full contract details: `memory-contract` skill

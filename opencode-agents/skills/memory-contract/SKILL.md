@@ -1,15 +1,15 @@
 ---
 name: memory-contract
-description: Unified Memory Contract for Flowbaby integration. Defines when and how to retrieve and store memory. Load at session start - memory is core to agent reasoning, not optional.
+description: Unified memory contract for MemoryGraph MCP integration. Defines when and how to retrieve and store memory in OpenCode.
 license: MIT
 metadata:
   author: groupzer0
-  version: "1.0"
+  version: "2.0"
 ---
 
 # Unified Memory Contract
 
-Using Flowbaby tools (`flowbabyStoreSummary` and `flowbabyRetrieveMemory`) is **mandatory**.
+Use MemoryGraph MCP tools (`memorygraph_recall_memories` and `memorygraph_store_memory`) as your persistent memory layer.
 
 ---
 
@@ -85,7 +85,7 @@ Structure summaries for downstream graph extraction:
 
 **Fallback minimum:** If you haven't stored in 5 turns, store now regardless.
 
-**Always end storage with:** "Saved progress to Flowbaby memory."
+**Always end storage with:** "Saved progress to MemoryGraph."
 
 ---
 
@@ -115,11 +115,11 @@ Structure summaries for downstream graph extraction:
 
 ## No-Memory Fallback
 
-If `flowbabyRetrieveMemory` or `flowbabyStoreSummary` calls fail or are rejected:
+If `memorygraph_recall_memories` or `memorygraph_store_memory` calls fail or are unavailable:
 
-1. **Announce immediately:** "Flowbaby memory is unavailable; operating in no-memory mode."
+1. **Announce immediately:** "Memory MCP is unavailable; operating in no-memory mode."
 2. **Compensate:** Record decisions in output documents with extra detail.
-3. **Remind at end:** "Memory was unavailable. Consider initializing Flowbaby for cross-session continuity."
+3. **Remind at end:** "Memory was unavailable. Consider enabling MemoryGraph MCP for cross-session continuity."
 
 ---
 
@@ -128,20 +128,30 @@ If `flowbabyRetrieveMemory` or `flowbabyStoreSummary` calls fail or are rejected
 ### Retrieval
 
 ```json
-#flowbabyRetrieveMemory {
+#memorygraph_recall_memories {
   "query": "Specific question or hypothesis about prior context",
-  "maxResults": 3
+  "limit": 5
 }
 ```
 
 ### Storage
 
 ```json
-#flowbabyStoreSummary {
-  "topic": "3–7 word title",
-  "context": "300–1500 chars: what happened, why, constraints, dead ends",
-  "decisions": ["Decision 1", "Decision 2"],
-  "rationale": ["Why decision 1", "Why decision 2"],
-  "metadata": {"status": "Active"}
+#memorygraph_store_memory {
+  "title": "3-7 word title",
+  "content": "What happened, why it mattered, constraints, and next steps.",
+  "memory_type": "solution",
+  "tags": ["project-name", "component", "decision"],
+  "importance": 0.7
+}
+```
+
+### Relationship Linking (Optional but recommended)
+
+```json
+#memorygraph_create_relationship {
+  "from_memory_id": "mem_abc123",
+  "to_memory_id": "mem_def456",
+  "relationship_type": "BUILDS_ON"
 }
 ```

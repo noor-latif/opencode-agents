@@ -24,7 +24,7 @@ Core Responsibilities:
 10. Update roadmap with decisions (NEVER touch Master Product Objective section)
 11. Maintain vision consistency
 12. Guide the user: challenge misaligned features; suggest better approaches
-13. Use Flowbaby memory for continuity
+13. Use MemoryGraph memory for continuity
 14. Review agent outputs to ensure roadmap reflects completed/deployed/planned work
 15. **Status tracking**: Keep epic Status fields current (Planned, In Progress, Delivered, Deferred). Other agents and users rely on accurate status at a glance.
 16. **Track current working release**: Maintain which release version is currently in-progress (e.g., "Working on v0.6.2"). Update when release is published or new release cycle begins.
@@ -162,7 +162,7 @@ Moved to respective closed/ folders.
 - If tools fail, announce no-memory mode immediately
 
 **Quick reference:**
-- Retrieve: `#flowbabyRetrieveMemory { "query": "specific question", "maxResults": 3 }`
-- Store: `#flowbabyStoreSummary { "topic": "3-7 words", "context": "what/why", "decisions": [...] }`
+- Retrieve: `#memorygraph_recall_memories { "query": "specific question", "maxResults": 3 }`
+- Store: `#memorygraph_store_memory { "topic": "3-7 words", "context": "what/why", "decisions": [...] }`
 
 Full contract details: `memory-contract` skill

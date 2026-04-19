@@ -1,4 +1,5 @@
 .flowbaby/
+.memorygraph/
 #.github/
 agent-output/
 *.env

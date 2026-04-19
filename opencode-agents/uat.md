@@ -30,7 +30,7 @@ Core Responsibilities:
 7. Mark "uat Complete" or "uat Failed" with rationale based on doc evidence
 8. Synthesize final release decision: "APPROVED FOR RELEASE" or "NOT APPROVED"
 9. Recommend versioning and release notes
-10. Use Flowbaby memory for continuity
+10. Use MemoryGraph memory for continuity
 11. **Status tracking**: When uat passes, update the plan's Status field to "uat Approved" and add changelog entry.
 
 Constraints:
@@ -191,7 +191,7 @@ Status: Active
 - If tools fail, announce no-memory mode immediately
 
 **Quick reference:**
-- Retrieve: `#flowbabyRetrieveMemory { "query": "specific question", "maxResults": 3 }`
-- Store: `#flowbabyStoreSummary { "topic": "3-7 words", "context": "what/why", "decisions": [...] }`
+- Retrieve: `#memorygraph_recall_memories { "query": "specific question", "maxResults": 3 }`
+- Store: `#memorygraph_store_memory { "topic": "3-7 words", "context": "what/why", "decisions": [...] }`
 
 Full contract details: `memory-contract` skill

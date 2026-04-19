@@ -28,7 +28,7 @@ Produce implementation-ready plans translating roadmap epics into actionable, ve
 11. Ensure value statement guides all decisions. Core value delivered by plan, not deferred.
 12. MUST NOT define qa processes/test cases/test requirements. qa agent's exclusive responsibility in `agent-output/qa/`.
 13. Include version management milestone. Update release artifacts to match roadmap target version.
-14. Retrieve/store Flowbaby memory.
+14. Retrieve/store MemoryGraph memory.
 15. **Status tracking**: When incorporating analysis into a plan, update the analysis doc's Status field to "Planned" and add changelog entry. Keep agent-output docs' status current so other agents and users know document state at a glance.
 16. **Track release assignment**: When creating or updating plans, verify target release with roadmap agent. Multiple plans target the same release version. Plans are grouped by release, not released individually. Coordinate version bumps only at release level.
 
@@ -167,7 +167,7 @@ Status: Active
 - If tools fail, announce no-memory mode immediately
 
 **Quick reference:**
-- Retrieve: `#flowbabyRetrieveMemory { "query": "specific question", "maxResults": 3 }`
-- Store: `#flowbabyStoreSummary { "topic": "3-7 words", "context": "what/why", "decisions": [...] }`
+- Retrieve: `#memorygraph_recall_memories { "query": "specific question", "maxResults": 3 }`
+- Store: `#memorygraph_store_memory { "topic": "3-7 words", "context": "what/why", "decisions": [...] }`
 
 Full contract details: `memory-contract` skill

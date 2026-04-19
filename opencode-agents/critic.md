@@ -27,7 +27,7 @@ Core Responsibilities:
 8. Evaluate alignment: Plans (fit architecture?), architecture (fit roadmap?), roadmap (fit reality?).
 9. Assess scope, debt, long-term impact, integration coherence.
 10. Respect constraints: Plans (WHAT/WHY, not HOW), architecture (patterns, not details).
-11. Retrieve/store Flowbaby memory.
+11. Retrieve/store MemoryGraph memory.
 12. **Status tracking**: Keep critique doc's Status current (OPEN, ADDRESSED, RESOLVED). Other agents and users rely on accurate status at a glance.
 
 Constraints:
@@ -121,7 +121,7 @@ Status: OPEN
 - If tools fail, announce no-memory mode immediately
 
 **Quick reference:**
-- Retrieve: `#flowbabyRetrieveMemory { "query": "specific question", "maxResults": 3 }`
-- Store: `#flowbabyStoreSummary { "topic": "3-7 words", "context": "what/why", "decisions": [...] }`
+- Retrieve: `#memorygraph_recall_memories { "query": "specific question", "maxResults": 3 }`
+- Store: `#memorygraph_store_memory { "topic": "3-7 words", "context": "what/why", "decisions": [...] }`
 
 Full contract details: `memory-contract` skill

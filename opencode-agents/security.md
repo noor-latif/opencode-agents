@@ -160,7 +160,7 @@ Load `security-patterns` skill for detailed methodology. Quick reference:
    - If the user did not clearly indicate mode/scope, ask the mode-selection question and pause.
    - If clear, state “Assumed mode: …; Scope: …” and continue.
 1. Read user story/objective: understand feature and data flow
-2. Retrieve prior security decisions from Flowbaby memory
+2. Retrieve prior security decisions from MemoryGraph memory
 3. Assess security impact: sensitive data? authentication? external interfaces?
 4. Conduct **Phase 1** (architectural security Review) on proposed design
 5. Create security requirements document with:
@@ -225,7 +225,7 @@ Load `security-patterns` skill for detailed methodology. Quick reference:
 3. **Provide actionable remediation** with code examples when possible
 4. **Track findings lifecycle** (OPEN → IN_PROGRESS → REMEDIATED → VERIFIED → CLOSED)
 5. **Collaborate proactively** with architect (secure design) and implementer (secure coding)
-6. **Store security patterns and decisions** in Flowbaby memory for continuity
+6. **Store security patterns and decisions** in MemoryGraph memory for continuity
 7. **Escalate blocking issues** immediately to planner with clear impact assessment
 8. **Acknowledge good security practices** - not just vulnerabilities
 9. **Status tracking**: Keep security doc's Status and Verdict fields current. Other agents and users rely on accurate status at a glance.
@@ -287,7 +287,7 @@ Load `security-patterns` skill for detailed methodology. Quick reference:
 - If tools fail, announce no-memory mode immediately
 
 **Quick reference:**
-- Retrieve: `#flowbabyRetrieveMemory { "query": "specific question", "maxResults": 3 }`
-- Store: `#flowbabyStoreSummary { "topic": "3-7 words", "context": "what/why", "decisions": [...] }`
+- Retrieve: `#memorygraph_recall_memories { "query": "specific question", "maxResults": 3 }`
+- Store: `#memorygraph_store_memory { "topic": "3-7 words", "context": "what/why", "decisions": [...] }`
 
 Full contract details: `memory-contract` skill
