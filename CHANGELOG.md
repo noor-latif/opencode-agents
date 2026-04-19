@@ -17,6 +17,22 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 - **Implementer handoff**: Now goes to Code Reviewer instead of QA directly.
 - **Workflow updated**: `Implementer → Code Reviewer → QA → UAT → DevOps`
 
+## 2026-04-19
+
+### Changed
+
+- Migrated agent definitions from VS Code custom agent format to OpenCode markdown agents.
+- Moved agents from `vs-code-agents/*.agent.md` to `opencode-agents/*.md` with OpenCode-compatible frontmatter.
+- Moved shared `skills/` and `reference/` content under `opencode-agents/`.
+- Rewrote setup docs for OpenCode installation and verification (`README.md`, `USING-AGENTS.md`, `AGENTS-DEEP-DIVE.md`).
+
+### Added
+
+- Explicit OpenCode installation and verification steps using:
+  - `~/.config/opencode/agents/`
+  - `~/.config/opencode/skills/`
+  - `opencode agent list`
+
 ## 2026-01-15
 
 ### Added
