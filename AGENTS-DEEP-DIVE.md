@@ -53,6 +53,7 @@ Use `retrospective` and `pi` after delivery to improve process quality over time
 - File names are the agent IDs used by OpenCode.
 - The frontmatter uses OpenCode-compatible fields (`description`, `mode`, `tools`).
 - Skills are colocated in `opencode-agents/skills/` and can be installed to global or project skill directories.
+- Persistent memory is expected via MemoryGraph MCP (`memorygraph_recall_memories`, `memorygraph_store_memory`).
 
 ## Installation Model
 
@@ -88,4 +89,12 @@ If agents do not appear:
 
 ## Memory Contract
 
-Many agents in this repository reference Flowbaby memory contract instructions. In OpenCode environments without Flowbaby tools, agents should continue in no-memory mode and proceed with explicit assumptions captured in documents.
+Many agents in this repository reference MemoryGraph memory contract instructions. In OpenCode environments without MemoryGraph tools, agents should continue in no-memory mode and proceed with explicit assumptions captured in documents.
+
+## Recent OpenCode Features To Leverage (Apr 2026)
+
+- **Per-agent tool gating for MCP**: Keep memory MCP enabled only where needed to reduce context bloat.
+- **Compaction controls**: Use `compaction.auto`, `compaction.prune`, and `compaction.reserved` to sustain long orchestration sessions.
+- **Plugin hooks**: Use plugins for orchestration telemetry and memory nudges at workflow boundaries (`tool.execute.after`, `session.updated`).
+- **Session operations**: Use `opencode run --attach` with `opencode serve` for scripted multi-step orchestration with warm MCPs.
+- **Export hygiene**: Use `opencode export --sanitize` for sharable runbooks and retrospectives.

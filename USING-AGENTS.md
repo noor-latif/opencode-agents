@@ -43,6 +43,35 @@ mkdir -p ~/.config/opencode/skills
 cp -r opencode-agents/skills/* ~/.config/opencode/skills/
 ```
 
+## Install Memory MCP (Recommended)
+
+This repo's memory contract is designed around MemoryGraph MCP.
+
+```bash
+pipx install memorygraphMCP
+```
+
+Add to `~/.config/opencode/opencode.json`:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "memorygraph": {
+      "type": "local",
+      "command": ["memorygraph"],
+      "enabled": true
+    }
+  }
+}
+```
+
+Verify MCP connectivity:
+
+```bash
+opencode mcp list
+```
+
 ## Verify
 
 ```bash
@@ -83,5 +112,6 @@ You can also override or add agents in `opencode.json` under the `agent` key.
 ## Notes
 
 - Agent filenames become agent IDs in OpenCode (for example `planner.md` -> `planner`).
-- This repo keeps Flowbaby memory contract text in agent prompts. If Flowbaby tooling is unavailable, agents should operate in no-memory mode.
+- This repo keeps MemoryGraph memory contract text in agent prompts. If MemoryGraph tooling is unavailable, agents should operate in no-memory mode.
+- MemoryGraph is recommended because it is coding-agent focused and supports relationship-aware recall across sessions.
 - Skills in this repo are OpenCode-compatible and load from the standard skills paths.

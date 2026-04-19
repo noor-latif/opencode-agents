@@ -33,6 +33,12 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
   - `~/.config/opencode/skills/`
   - `opencode agent list`
 
+### Changed
+
+- Replaced Flowbaby-specific memory references with MemoryGraph MCP-oriented memory contracts.
+- Updated memory skill and examples to use `memorygraph_recall_memories` and `memorygraph_store_memory`.
+- Added OpenCode best-practice guidance based on current docs/changelog (MCP scoping, compaction, plugin hooks, serve/attach workflows).
+
 ## 2026-01-15
 
 ### Added

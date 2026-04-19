@@ -40,6 +40,31 @@ cp -r opencode-agents/skills/* ~/.config/opencode/skills/
 
 Skills are auto-discovered by OpenCode from `~/.config/opencode/skills/`.
 
+### 3b. Enable persistent memory (recommended)
+
+Install MemoryGraph MCP (best replacement for Flowbaby-style long-term memory in OpenCode):
+
+```bash
+pipx install memorygraphMCP
+```
+
+Then add it to OpenCode MCP config in `~/.config/opencode/opencode.json`:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "memorygraph": {
+      "type": "local",
+      "command": ["memorygraph"],
+      "enabled": true
+    }
+  }
+}
+```
+
+If you prefer cloud sync, configure MemoryGraph's cloud backend and API key per its docs.
+
 ### 4. Verify installation
 
 Run this in any project directory:
@@ -117,7 +142,15 @@ roadmap -> planner -> analyst/architect/security/critic -> implementer -> code-r
 
 ## Notes on Memory
 
-These agents include Flowbaby memory contract instructions. If Flowbaby tools are not available in your OpenCode environment, agents still work in no-memory mode with reduced cross-session continuity.
+These agents include a MemoryGraph-oriented memory contract. If MemoryGraph MCP tools are unavailable, agents still work in no-memory mode with reduced cross-session continuity.
+
+## OpenCode Best Practices (Apr 2026)
+
+- Keep MCP servers minimal and agent-scoped to control context/token usage.
+- Use `tools` gating per agent (for example, `code-reviewer` and `uat` stay read-only).
+- Keep `compaction.auto` and `compaction.prune` enabled for long sessions.
+- Use `AGENTS.md` plus `instructions` in `opencode.json` for shared orchestration rules.
+- Consider an OpenCode plugin to auto-inject memory reminders on commit/release events (`session.updated`, `tool.execute.after`).
 
 ## Documentation
 
