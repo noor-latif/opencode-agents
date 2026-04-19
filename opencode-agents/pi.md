@@ -1,15 +1,10 @@
 ---
 description: Analyzes retrospectives and systematically improves agent workflows.
-name: ProcessImprovement
-target: vscode
-argument-hint: Reference the retrospective or process area to analyze
-tools: ['vscode/vscodeAPI', 'execute/runNotebookCell', 'execute/getTerminalOutput', 'execute/runInTerminal', 'read', 'edit/createDirectory', 'edit/createFile', 'edit/editFiles', 'search', 'web', 'flowbaby.flowbaby/flowbabyStoreSummary', 'flowbaby.flowbaby/flowbabyRetrieveMemory', 'todo']
-model: GPT-5.2
-handoffs:
-  - label: Start New Plan
-    agent: Planner
-    prompt: Previous work iteration is complete. Ready to start something new
-    send: false
+mode: primary
+tools:
+  write: true
+  edit: true
+  bash: true
 ---
 
 ## Purpose
@@ -41,7 +36,7 @@ Review retrospectives to identify repeatable process improvements, validate agai
 
 ## Process
 
-### Phase 1: Retrospective Analysis
+### Phase 1: retrospective Analysis
 
 1. Read retrospective from `agent-output/retrospectives/`
 2. Review agent output changelogs (planning, analysis, architecture, critiques, qa, uat, implementation)
@@ -197,4 +192,3 @@ Create `agent-output/process-improvement/NNN-agent-instruction-updates.md` with:
 - Store: `#flowbabyStoreSummary { "topic": "3-7 words", "context": "what/why", "decisions": [...] }`
 
 Full contract details: `memory-contract` skill
-
