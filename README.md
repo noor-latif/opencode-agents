@@ -65,6 +65,27 @@ Then add it to OpenCode MCP config in `~/.config/opencode/opencode.json`:
 
 If you prefer cloud sync, configure MemoryGraph's cloud backend and API key per its docs.
 
+### 3c. Install optional quality/stability plugin (recommended)
+
+This repository includes an OpenCode plugin that nudges memory checkpoints before milestone commands (commit/tag/release/version).
+
+```bash
+mkdir -p ~/.config/opencode/plugins
+cp opencode-agents/plugins/memorygraph-guardrails.js ~/.config/opencode/plugins/
+```
+
+Optional strict mode (blocks milestone command unless bypassed):
+
+```bash
+export OPENCODE_MEMORY_GATE_STRICT=1
+```
+
+Temporary bypass for a single command:
+
+```bash
+OPENCODE_MEMORY_GATE_BYPASS=1 git commit -m "message"
+```
+
 ### 4. Verify installation
 
 Run this in any project directory:
@@ -151,12 +172,14 @@ These agents include a MemoryGraph-oriented memory contract. If MemoryGraph MCP 
 - Keep `compaction.auto` and `compaction.prune` enabled for long sessions.
 - Use `AGENTS.md` plus `instructions` in `opencode.json` for shared orchestration rules.
 - Consider an OpenCode plugin to auto-inject memory reminders on commit/release events (`session.updated`, `tool.execute.after`).
+- Use strict memory gate only for teams that want hard enforcement; reminder mode is default to reduce friction.
 
 ## Documentation
 
 - `USING-AGENTS.md`: concise setup and usage guide
 - `AGENTS-DEEP-DIVE.md`: detailed architecture and workflow guidance
 - `CHANGELOG.md`: notable repository changes
+- `opencode-agents/reference/agent-selection-matrix.md`: quick agent routing guide to reduce orchestration slip
 
 ## License
 

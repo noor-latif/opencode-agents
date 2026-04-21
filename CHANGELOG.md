@@ -39,6 +39,12 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 - Updated memory skill and examples to use `memorygraph_recall_memories` and `memorygraph_store_memory`.
 - Added OpenCode best-practice guidance based on current docs/changelog (MCP scoping, compaction, plugin hooks, serve/attach workflows).
 
+### Added
+
+- Optional OpenCode plugin guardrails for memory checkpoints before commit/tag/release/version commands: `opencode-agents/plugins/memorygraph-guardrails.js`.
+- Standardized memory quick-reference snippets across all agents with MemoryGraph-compatible parameters.
+- Added `opencode-agents/reference/agent-selection-matrix.md` to improve agent routing and reduce orchestration slip.
+
 ## 2026-01-15
 
 ### Added

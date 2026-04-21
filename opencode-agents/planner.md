@@ -167,7 +167,7 @@ Status: Active
 - If tools fail, announce no-memory mode immediately
 
 **Quick reference:**
-- Retrieve: `#memorygraph_recall_memories { "query": "specific question", "maxResults": 3 }`
-- Store: `#memorygraph_store_memory { "topic": "3-7 words", "context": "what/why", "decisions": [...] }`
+- Retrieve: `#memorygraph_recall_memories { "query": "specific question", "limit": 5 }`
+- Store: `#memorygraph_store_memory { "title": "3-7 words", "content": "what/why", "memory_type": "decision", "tags": ["area"], "importance": 0.7 }`
 
 Full contract details: `memory-contract` skill

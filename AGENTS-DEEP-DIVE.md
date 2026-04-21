@@ -98,3 +98,10 @@ Many agents in this repository reference MemoryGraph memory contract instruction
 - **Plugin hooks**: Use plugins for orchestration telemetry and memory nudges at workflow boundaries (`tool.execute.after`, `session.updated`).
 - **Session operations**: Use `opencode run --attach` with `opencode serve` for scripted multi-step orchestration with warm MCPs.
 - **Export hygiene**: Use `opencode export --sanitize` for sharable runbooks and retrospectives.
+
+## Agent Stability Improvements in This Repo
+
+- Memory quick-reference snippets now use MemoryGraph-aligned parameters (`limit`, `title`, `content`, `memory_type`, `tags`, `importance`).
+- Added optional plugin guardrails at `opencode-agents/plugins/memorygraph-guardrails.js` to reduce memory slip before commit/release milestones.
+- Kept strictness configurable via env vars to avoid blocking normal coding flow by default.
+- Added `opencode-agents/reference/agent-selection-matrix.md` to reduce wrong-agent starts and orchestration drift.

@@ -72,6 +72,27 @@ Verify MCP connectivity:
 opencode mcp list
 ```
 
+## Install Optional Guardrails Plugin
+
+Install the plugin from this repo to reduce memory slip during commits/releases:
+
+```bash
+mkdir -p ~/.config/opencode/plugins
+cp opencode-agents/plugins/memorygraph-guardrails.js ~/.config/opencode/plugins/
+```
+
+Default mode is advisory (logs/reminds). To enforce hard gating:
+
+```bash
+export OPENCODE_MEMORY_GATE_STRICT=1
+```
+
+Bypass once when needed:
+
+```bash
+OPENCODE_MEMORY_GATE_BYPASS=1 git commit -m "message"
+```
+
 ## Verify
 
 ```bash
