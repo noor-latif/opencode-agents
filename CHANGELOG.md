@@ -17,6 +17,34 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 - **Implementer handoff**: Now goes to Code Reviewer instead of QA directly.
 - **Workflow updated**: `Implementer → Code Reviewer → QA → UAT → DevOps`
 
+## 2026-04-19
+
+### Changed
+
+- Migrated agent definitions from VS Code custom agent format to OpenCode markdown agents.
+- Moved agents from `vs-code-agents/*.agent.md` to `opencode-agents/*.md` with OpenCode-compatible frontmatter.
+- Moved shared `skills/` and `reference/` content under `opencode-agents/`.
+- Rewrote setup docs for OpenCode installation and verification (`README.md`, `USING-AGENTS.md`, `AGENTS-DEEP-DIVE.md`).
+
+### Added
+
+- Explicit OpenCode installation and verification steps using:
+  - `~/.config/opencode/agents/`
+  - `~/.config/opencode/skills/`
+  - `opencode agent list`
+
+### Changed
+
+- Replaced Flowbaby-specific memory references with MemoryGraph MCP-oriented memory contracts.
+- Updated memory skill and examples to use `memorygraph_recall_memories` and `memorygraph_store_memory`.
+- Added OpenCode best-practice guidance based on current docs/changelog (MCP scoping, compaction, plugin hooks, serve/attach workflows).
+
+### Added
+
+- Optional OpenCode plugin guardrails for memory checkpoints before commit/tag/release/version commands: `opencode-agents/plugins/memorygraph-guardrails.js`.
+- Standardized memory quick-reference snippets across all agents with MemoryGraph-compatible parameters.
+- Added `opencode-agents/reference/agent-selection-matrix.md` to improve agent routing and reduce orchestration slip.
+
 ## 2026-01-15
 
 ### Added

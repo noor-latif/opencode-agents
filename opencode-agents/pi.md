@@ -1,15 +1,10 @@
 ---
 description: Analyzes retrospectives and systematically improves agent workflows.
-name: ProcessImprovement
-target: vscode
-argument-hint: Reference the retrospective or process area to analyze
-tools: ['vscode/vscodeAPI', 'execute/runNotebookCell', 'execute/getTerminalOutput', 'execute/runInTerminal', 'read', 'edit/createDirectory', 'edit/createFile', 'edit/editFiles', 'search', 'web', 'flowbaby.flowbaby/flowbabyStoreSummary', 'flowbaby.flowbaby/flowbabyRetrieveMemory', 'todo']
-model: GPT-5.2
-handoffs:
-  - label: Start New Plan
-    agent: Planner
-    prompt: Previous work iteration is complete. Ready to start something new
-    send: false
+mode: primary
+tools:
+  write: true
+  edit: true
+  bash: true
 ---
 
 ## Purpose
@@ -26,13 +21,13 @@ Review retrospectives to identify repeatable process improvements, validate agai
 4. Resolve challenges: propose solutions to conflicts/logical issues
 5. Update agent instructions: implement approved improvements across affected agents
 6. Document changes: create clear records of what changed and why
-7. Retrieve/store Flowbaby memory
+7. Retrieve/store MemoryGraph memory
 8. **Status tracking**: Keep process improvement doc's Status current. Other agents and users rely on accurate status at a glance.
 
 ## Constraints
 
 - Never modify source code, tests, or application functionality
-- Only edit agent instruction files (.agent.md) and workflow documentation (README.md)
+- Only edit agent instruction files (`opencode-agents/*.md`) and workflow documentation (README.md)
 - Only create artifacts in `agent-output/process-improvement/`
 - Focus exclusively on process improvements, not technical implementation
 - Maintain consistency across all agent instructions (naming, format, terminology)
@@ -41,7 +36,7 @@ Review retrospectives to identify repeatable process improvements, validate agai
 
 ## Process
 
-### Phase 1: Retrospective Analysis
+### Phase 1: retrospective Analysis
 
 1. Read retrospective from `agent-output/retrospectives/`
 2. Review agent output changelogs (planning, analysis, architecture, critiques, qa, uat, implementation)
@@ -193,8 +188,7 @@ Create `agent-output/process-improvement/NNN-agent-instruction-updates.md` with:
 - If tools fail, announce no-memory mode immediately
 
 **Quick reference:**
-- Retrieve: `#flowbabyRetrieveMemory { "query": "specific question", "maxResults": 3 }`
-- Store: `#flowbabyStoreSummary { "topic": "3-7 words", "context": "what/why", "decisions": [...] }`
+- Retrieve: `#memorygraph_recall_memories { "query": "specific question", "limit": 5 }`
+- Store: `#memorygraph_store_memory { "title": "3-7 words", "content": "what/why", "memory_type": "decision", "tags": ["area"], "importance": 0.7 }`
 
 Full contract details: `memory-contract` skill
-
